@@ -24,6 +24,12 @@ class Package extends Model
         'sort_order' => 'integer',
     ];
 
+    protected $appends = [
+        'thumbnail_url',
+        'formatted_price',
+        'is_free_label',
+    ];
+
     /**
      * Relasi ke LearningMaterial (one-to-many)
      */

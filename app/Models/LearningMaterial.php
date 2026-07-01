@@ -21,6 +21,33 @@ class LearningMaterial extends Model
         'package_id',
     ];
 
+    protected $appends = [
+        'video_url',
+        'audio_url',
+        'pdf_url',
+        'learning_guide_url',
+    ];
+
+    public function getVideoUrlAttribute(): ?string
+    {
+        return $this->video ? asset('storage/' . $this->video) : null;
+    }
+
+    public function getAudioUrlAttribute(): ?string
+    {
+        return $this->audio ? asset('storage/' . $this->audio) : null;
+    }
+
+    public function getPdfUrlAttribute(): ?string
+    {
+        return $this->pdf ? asset('storage/' . $this->pdf) : null;
+    }
+
+    public function getLearningGuideUrlAttribute(): ?string
+    {
+        return $this->learning_guide ? asset('storage/' . $this->learning_guide) : null;
+    }
+
     /**
      * Relasi ke Package (many-to-one)
      */
