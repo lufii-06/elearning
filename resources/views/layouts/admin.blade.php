@@ -48,11 +48,48 @@
                 </svg>
                 Paket Kursus
             </a>
+
+            {{-- ===== PEMBAYARAN ===== --}}
+            <div class="pt-3 pb-1">
+                <p class="px-3 text-[10px] font-black uppercase tracking-widest text-green-400/70 mb-2">Transaksi</p>
+            </div>
+
+            <a href="{{ route('admin.payments.index') }}"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors
+                      {{ request()->routeIs('admin.payments.*') ? 'bg-white/20 text-white' : 'text-green-100 hover:bg-white/10' }}">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+                </svg>
+                Pembayaran
+
+                {{-- Badge pending --}}
+                @php
+                    $pendingCount = \App\Models\Payment::where('status', 'pending')->count();
+                @endphp
+                @if($pendingCount > 0)
+                    <span class="ml-auto inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amber-400 text-[#0f2f24] text-[10px] font-black">
+                        {{ $pendingCount }}
+                    </span>
+                @endif
+            </a>
         </nav>
 
-        {{-- Footer note --}}
-        <div class="mx-3 mb-5 mt-4 rounded-lg border border-white/10 bg-white/5 p-3 text-[12px] text-green-200 leading-relaxed">
-            Kelola paket kursus dan materi pembelajaran dari satu panel.
+        {{-- User info + Logout --}}
+        <div class="mx-3 mb-4 mt-2">
+            <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+                <p class="text-[11px] font-semibold text-green-100 truncate">{{ auth()->user()->name }}</p>
+                <p class="text-[10px] text-green-400/60 truncate">{{ auth()->user()->email }}</p>
+                <form method="POST" action="{{ route('admin.logout') }}" class="mt-2">
+                    @csrf
+                    <button type="submit"
+                            class="w-full flex items-center gap-2 text-[11px] font-semibold text-red-300 hover:text-red-200 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/>
+                        </svg>
+                        Logout
+                    </button>
+                </form>
+            </div>
         </div>
     </aside>
 
