@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminPaymentController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminWebPackageController;
 use App\Http\Controllers\LearningMaterialController;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,9 @@ Route::prefix('admin')->name('admin.')->middleware(['web', 'admin'])->group(func
 
     // Paket Kursus
     Route::resource('packages', AdminWebPackageController::class);
+
+    // Manajemen User
+    Route::resource('users', AdminUserController::class)->except(['show']);
 
     // Pembayaran
     Route::get('/payments', [AdminPaymentController::class, 'index'])->name('payments.index');

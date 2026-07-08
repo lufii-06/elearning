@@ -16,19 +16,17 @@ Route::get('/user', function (Request $request) {
 Route::get('/packages', [PackageController::class, 'index']);
 Route::get('/packages/{id}', [PackageController::class, 'show']);
 
-// Untuk lihat semua user
-Route::get('/users', [UserController::class, 'index']);
-
-// Untuk tambah user
-Route::post('/users', [UserController::class, 'store']);
-
-// Untuk hapus user
-Route::delete('/users/{id}', [UserController::class, 'destroy']);
-
+// ===== Auth =====
+Route::post('/register', [UserController::class, 'register']); // registrasi user baru (is_admin = 0)
 Route::post('/login', [UserController::class, 'login']);
 
-// Update pakai PUT atau PATCH
+// ===== CRUD User =====
+Route::get('/users', [UserController::class, 'index']);
+Route::post('/users', [UserController::class, 'store']);
+Route::get('/users/{id}', [UserController::class, 'show']);
 Route::put('/users/{id}', [UserController::class, 'update']);
+Route::patch('/users/{id}', [UserController::class, 'update']);
+Route::delete('/users/{id}', [UserController::class, 'destroy']);
 
 // CRUD Topic
 Route::get('/topics', [TopicController::class, 'index']);
