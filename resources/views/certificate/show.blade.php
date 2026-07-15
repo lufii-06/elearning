@@ -91,7 +91,7 @@
                 
                 <!-- Certificate Header -->
                 <div class="space-y-2 mt-4">
-                    <h2 class="serif-title text-[#0f2f24] text-xs font-black uppercase tracking-widest">Zafira E-Learning</h2>
+                    <h2 class="serif-title text-[#0f2f24] text-xs font-black uppercase tracking-widest">Zenius E-Learning</h2>
                     <h1 class="serif-title text-[#b28a30] text-4xl md:text-5xl font-extrabold uppercase tracking-wide mt-2">Sertifikat</h1>
                     <div class="w-40 h-1 bg-[#b28a30] mx-auto mt-2"></div>
                 </div>
@@ -121,7 +121,7 @@
                     <div class="text-left pl-6">
                         <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">No. Sertifikat</p>
                         <p class="text-xs font-bold text-gray-800 tracking-wide mt-1">
-                            ZAF-{{ str_pad($attempt->id, 6, '0', STR_PAD_LEFT) }}
+                            ZEN-{{ str_pad($attempt->id, 6, '0', STR_PAD_LEFT) }}
                         </p>
                     </div>
 
@@ -129,16 +129,16 @@
                     <div class="flex justify-center">
                         <div class="gold-seal w-16 h-16 rounded-full flex items-center justify-center bg-amber-50">
                             <div class="w-12 h-12 rounded-full bg-[#b28a30]/20 flex items-center justify-center text-[#b28a30] font-black text-xs serif-title">
-                                ZAF
+                                ZEN
                             </div>
                         </div>
                     </div>
 
                     <!-- Right: Signature -->
                     <div class="text-right pr-6 space-y-1">
-                        <p class="script-font text-2xl text-[#0f2f24] pr-2">Zafira Team</p>
+                        <p class="script-font text-2xl text-[#0f2f24] pr-2">Zenius Team</p>
                         <div class="w-32 h-0.5 bg-gray-300 ml-auto"></div>
-                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Dikeluarkan oleh Zafira</p>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Dikeluarkan oleh Zenius</p>
                     </div>
                 </div>
 

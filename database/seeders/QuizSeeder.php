@@ -72,6 +72,26 @@ class QuizSeeder extends Seeder
                     'sort_order' => 3,
                 ]
             );
+
+            // Seed a dummy successful attempt for testing certificates
+            $user = \App\Models\User::where('email', 'test@example.com')->first();
+            if ($user) {
+                \App\Models\QuizAttempt::updateOrCreate(
+                    [
+                        'user_id' => $user->id,
+                        'quiz_id' => $quiz->id,
+                    ],
+                    [
+                        'score' => 100,
+                        'passed' => true,
+                        'answers' => [
+                            '1' => 'b',
+                            '2' => 'b',
+                            '3' => 'b',
+                        ],
+                    ]
+                );
+            }
         }
     }
 }

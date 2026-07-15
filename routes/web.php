@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminCertificateController;
 use App\Http\Controllers\Admin\AdminPaymentController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminWebPackageController;
@@ -45,6 +46,10 @@ Route::prefix('admin')->name('admin.')->middleware(['web', 'admin'])->group(func
     Route::delete('/packages/{packageId}/quiz', [AdminWebQuizController::class, 'destroyQuiz'])->name('packages.quiz.destroy');
     Route::post('/quizzes/{quizId}/questions', [AdminWebQuizController::class, 'addQuestion'])->name('quiz.questions.store');
     Route::delete('/quiz-questions/{id}', [AdminWebQuizController::class, 'deleteQuestion'])->name('quiz.questions.destroy');
+
+    // Sertifikat
+    Route::get('/certificates', [AdminCertificateController::class, 'index'])->name('certificates.index');
+    Route::delete('/certificates/{id}', [AdminCertificateController::class, 'destroy'])->name('certificates.destroy');
 });
 
 // ===== Learning Materials (web pengelolaan materi) =====

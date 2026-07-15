@@ -81,6 +81,15 @@
                     </span>
                 @endif
             </a>
+
+            <a href="{{ route('admin.certificates.index') }}"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors
+                      {{ request()->routeIs('admin.certificates.*') ? 'bg-white/20 text-white' : 'text-green-100 hover:bg-white/10' }}">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                Sertifikat
+            </a>
         </nav>
 
         {{-- User info + Logout --}}
