@@ -4,7 +4,9 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminPaymentController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminWebPackageController;
+use App\Http\Controllers\Admin\AdminWebQuizController;
 use App\Http\Controllers\LearningMaterialController;
+use App\Http\Controllers\QuizController;
 use Illuminate\Support\Facades\Route;
 
 // ===== Root redirect =====
@@ -36,6 +38,13 @@ Route::prefix('admin')->name('admin.')->middleware(['web', 'admin'])->group(func
     Route::get('/payments/{id}', [AdminPaymentController::class, 'show'])->name('payments.show');
     Route::post('/payments/{id}/approve', [AdminPaymentController::class, 'approve'])->name('payments.approve');
     Route::post('/payments/{id}/reject', [AdminPaymentController::class, 'reject'])->name('payments.reject');
+
+    // Pengelolaan Quiz
+    Route::get('/packages/{packageId}/quiz', [AdminWebQuizController::class, 'show'])->name('packages.quiz');
+    Route::post('/packages/{packageId}/quiz', [AdminWebQuizController::class, 'storeQuiz'])->name('packages.quiz.store');
+    Route::delete('/packages/{packageId}/quiz', [AdminWebQuizController::class, 'destroyQuiz'])->name('packages.quiz.destroy');
+    Route::post('/quizzes/{quizId}/questions', [AdminWebQuizController::class, 'addQuestion'])->name('quiz.questions.store');
+    Route::delete('/quiz-questions/{id}', [AdminWebQuizController::class, 'deleteQuestion'])->name('quiz.questions.destroy');
 });
 
 // ===== Learning Materials (web pengelolaan materi) =====
@@ -47,3 +56,6 @@ Route::middleware(['web', 'admin'])->group(function () {
     Route::put('/learning-materials/{id}', [LearningMaterialController::class, 'updateWeb'])->name('learning.materials.update');
     Route::delete('/learning-materials/{id}', [LearningMaterialController::class, 'destroyWeb'])->name('learning.materials.destroy');
 });
+
+// ===== Public Certificate View =====
+Route::get('/certificates/{attemptId}', [QuizController::class, 'showCertificate'])->name('certificates.show');

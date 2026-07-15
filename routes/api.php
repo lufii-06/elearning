@@ -5,6 +5,7 @@ use App\Http\Controllers\TopicController;
 use App\Http\Controllers\LearningMaterialController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\QuizController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -69,3 +70,8 @@ Route::get('/payments/{id}', [PaymentController::class, 'show']);
 
 // Cek akses paket (granted / payment_required / payment_pending)
 Route::get('/access-check', [PaymentController::class, 'checkAccess']);
+
+// ===== Quiz & Certificates (Flutter) =====
+Route::get('/packages/{packageId}/quiz', [QuizController::class, 'show']);
+Route::post('/quizzes/{quizId}/submit', [QuizController::class, 'submit']);
+Route::get('/attempts', [QuizController::class, 'myAttempts']);
