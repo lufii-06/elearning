@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Package extends Model
 {
@@ -36,6 +37,14 @@ class Package extends Model
     public function materials(): HasMany
     {
         return $this->hasMany(LearningMaterial::class);
+    }
+
+    /**
+     * Relasi ke Quiz (one-to-one)
+     */
+    public function quiz(): HasOne
+    {
+        return $this->hasOne(Quiz::class);
     }
 
     /**
