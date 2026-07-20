@@ -75,3 +75,5 @@ Route::get('/access-check', [PaymentController::class, 'checkAccess']);
 Route::get('/packages/{packageId}/quiz', [QuizController::class, 'show']);
 Route::post('/quizzes/{quizId}/submit', [QuizController::class, 'submit']);
 Route::get('/attempts', [QuizController::class, 'myAttempts']);
+Route::get('/certificates/{attemptId}/download', [QuizController::class, 'downloadCertificate']);
+Route::get('/certificates/{attemptId}/data', [QuizController::class, 'getCertificateData']);

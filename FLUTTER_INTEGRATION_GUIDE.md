@@ -209,5 +209,61 @@ Sertifikat menggunakan desain berbasis web (`blade` file) dengan aksen warna pre
 4. Muat URL tersebut di dalam widget `WebViewWidget` di Flutter.
 5. Halaman web sertifikat tersebut sudah dilengkapi dengan tombol cetak/simpan PDF (`window.print()`) yang ramah printer dalam mode landscape.
 
+### 4. Fitur Download File PDF Langsung (Flutter/Siswa)
+Siswa juga dapat langsung mengunduh file PDF fisik dari sertifikat mereka untuk disimpan di perangkat melalui API endpoint:
+* **GET** `/api/certificates/{attemptId}/download`
+
+#### Cara Implementasi Unduh PDF di Flutter:
+1. Tambahkan package berikut pada `pubspec.yaml` Flutter:
+   ```yaml
+   dependencies:
+     path_provider: ^2.1.0
+     dio: ^5.4.0
+     open_file: ^3.3.2  # Opsional, untuk langsung membuka file PDF setelah diunduh
+   ```
+2. Gunakan fungsi Dart berikut untuk mendownload file dan menyimpannya di direktori perangkat:
+   ```dart
+   import 'dart:io';
+   import 'package:dio/dio.dart';
+   import 'package:path_provider/path_provider.dart';
+   import 'package:open_file/open_file.dart';
+
+   Future<void> downloadCertificatePdf(int attemptId, String userName) async {
+     try {
+       // 1. Tentukan lokasi penyimpanan lokal
+       Directory? appDocDir;
+       if (Platform.isAndroid) {
+         appDocDir = Directory('/storage/emulated/0/Download');
+         if (!await appDocDir.exists()) {
+           appDocDir = await getExternalStorageDirectory();
+         }
+       } else {
+         appDocDir = await getApplicationDocumentsDirectory();
+       }
+
+       String savePath = "${appDocDir!.path}/Sertifikat_Zenius_${userName.replaceAll(' ', '_')}_$attemptId.pdf";
+
+       // 2. Download File dengan Dio via API Endpoint
+       Dio dio = Dio();
+       await dio.download(
+         "http://<your-laravel-host>/api/certificates/$attemptId/download",
+         savePath,
+         onReceiveProgress: (received, total) {
+           if (total != -1) {
+             print("Unduh: ${(received / total * 100).toStringAsFixed(0)}%");
+           }
+         },
+       );
+
+       print("File berhasil disimpan di: $savePath");
+       
+       // 3. Buka file PDF secara otomatis
+       await OpenFile.open(savePath);
+     } catch (e) {
+       print("Gagal mengunduh sertifikat: $e");
+     }
+   }
+   ```
+
 ---
-*Dokumen ini diperbarui secara otomatis setelah fitur Sertifikat Kelulusan & Admin Panel ditambahkan.*
+*Dokumen ini diperbarui secara otomatis setelah fitur PDF download & Admin Panel ditambahkan.*

@@ -6,6 +6,7 @@ use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class QuizController extends Controller
 {
@@ -138,5 +139,56 @@ class QuizController extends Controller
         }
 
         return view('certificate.show', compact('attempt'));
+    }
+
+    /**
+     * Download Sertifikat Kelulusan dalam format PDF.
+     * GET /certificates/{attemptId}/download
+     */
+    public function downloadCertificate(int $attemptId)
+    {
+        $attempt = QuizAttempt::with(['user', 'quiz.package'])->findOrFail($attemptId);
+
+        if (!$attempt->passed) {
+            abort(403, 'Anda belum lulus ujian untuk mendapatkan sertifikat ini.');
+        }
+
+        // Set layout landscape, A4
+        $pdf = Pdf::loadView('certificate.show_pdf', compact('attempt'))
+            ->setPaper('a4', 'landscape')
+            ->setWarnings(false);
+
+        $filename = 'Sertifikat-' . str_replace(' ', '_', $attempt->user->name) . '-' . $attempt->id . '.pdf';
+
+        return $pdf->download($filename);
+    }
+
+    /**
+     * Ambil data sertifikat kelulusan dalam format JSON.
+     * GET /api/certificates/{attemptId}/data
+     */
+    public function getCertificateData(int $attemptId): JsonResponse
+    {
+        $attempt = QuizAttempt::with(['user', 'quiz.package'])->findOrFail($attemptId);
+
+        if (!$attempt->passed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda belum lulus ujian untuk mendapatkan sertifikat ini.'
+            ], 403);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'attempt_id' => $attempt->id,
+                'user_name' => $attempt->user->name,
+                'course_name' => $attempt->quiz->package->display_name ?? $attempt->quiz->package->name,
+                'score' => $attempt->score,
+                'passed' => $attempt->passed,
+                'date' => $attempt->created_at->format('d F Y'),
+                'verification_no' => 'ZEN-' . str_pad($attempt->id, 6, '0', STR_PAD_LEFT),
+            ]
+        ]);
     }
 }

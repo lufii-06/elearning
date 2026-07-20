@@ -64,3 +64,4 @@ Route::middleware(['web', 'admin'])->group(function () {
 
 // ===== Public Certificate View =====
 Route::get('/certificates/{attemptId}', [QuizController::class, 'showCertificate'])->name('certificates.show');
+Route::get('/certificates/{attemptId}/download', [QuizController::class, 'downloadCertificate'])->name('certificates.download');
